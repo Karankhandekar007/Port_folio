@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 35% 5%;
+    --foreground: 210 25% 95%;
+    --card: 220 25% 9%;
+    --card-foreground: 210 25% 95%;
+    --popover: 220 25% 9%;
+    --popover-foreground: 210 25% 95%;
+    --primary: 166 100% 42%;
+    --primary-foreground: 220 35% 5%;
+    --secondary: 220 25% 9%;
+    --secondary-foreground: 210 25% 95%;
+    --muted: 220 25% 9%;
+    --muted-foreground: 210 15% 55%;
+    --accent: 166 100% 42%;
+    --accent-foreground: 220 35% 5%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 166 100% 42%;
+    --input: 166 100% 42%;
+    --ring: 166 100% 42%;
+    --radius: 0.625rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0A0F1A;
+    color: #F0F4F8;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  * {
+    @apply border-border;
+  }
+}
+
+@layer components {
+  .primary-cta {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #0A0F1A;
+    background: #00D4AA;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+  .primary-cta:hover {
+    background: #00E8BC;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 212, 170, 0.35);
+  }
+
+  .secondary-cta {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #00D4AA;
+    background: transparent;
+    border: 1px solid rgba(0, 212, 170, 0.3);
+    border-radius: 12px;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .secondary-cta:hover {
+    border-color: #00D4AA;
+    background: rgba(0, 212, 170, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .ghost-cta {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(240, 244, 248, 0.7);
+    background: transparent;
+    border: 1px solid rgba(240, 244, 248, 0.1);
+    border-radius: 12px;
+    padding: 14px 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ghost-cta:hover {
+    border-color: rgba(0, 212, 170, 0.3);
+    color: #00D4AA;
+  }
+
+  .contact-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(240, 244, 248, 0.5);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s ease;
+  }
+  .contact-link:hover {
+    color: #00D4AA;
+  }
+
+  .contact-text {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(240, 244, 248, 0.5);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stat-badge {
+    background: rgba(17, 24, 39, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 212, 170, 0.1);
+    border-radius: 16px;
+    padding: 20px 24px;
+    min-width: 140px;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+  .stat-badge:hover {
+    border-color: rgba(0, 212, 170, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 212, 170, 0.1);
+  }
+
+  .achievement-card {
+    background: #111827;
+    border: 1px solid rgba(0, 212, 170, 0.08);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+  .achievement-card:hover {
+    border-color: rgba(0, 212, 170, 0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .timeline-card {
+    background: #111827;
+    border: 1px solid rgba(0, 212, 170, 0.08);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 40px;
+    position: relative;
+    margin-left: 32px;
+    transition: all 0.35s ease;
+  }
+  .timeline-card:hover {
+    border-color: rgba(0, 212, 170, 0.15);
+  }
+
+  .project-card {
+    background: #0A0F1A;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 212, 170, 0.06);
+    transition: all 0.4s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    border-color: rgba(0, 212, 170, 0.15);
+  }
+  .project-card:hover img {
+    transform: scale(1.04);
+  }
+
+  .skill-category {
+    background: #111827;
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid rgba(0, 212, 170, 0.06);
+  }
+
+  .education-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 28px 32px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 16px;
+    border: 1px solid rgba(0, 212, 170, 0.08);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .education-card:hover {
+    border-color: rgba(0, 212, 170, 0.25);
+    transform: translateX(4px);
+  }
+
+  .contact-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #F0F4F8;
+    background: #111827;
+    border: 1px solid rgba(0, 212, 170, 0.15);
+    border-radius: 12px;
+    padding: 14px 28px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+  }
+  .contact-btn:hover {
+    border-color: #00D4AA;
+    background: rgba(0, 212, 170, 0.08);
+    color: #00D4AA;
+    transform: translateY(-2px);
+  }
+
+  .nav-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(240, 244, 248, 0.5);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+  }
+  .nav-link:hover {
+    color: #00D4AA;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 1px;
+    background: #00D4AA;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .accomplishment-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 28px;
+    background: #0A0F1A;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 212, 170, 0.05);
+    transition: all 0.35s ease;
+    cursor: default;
+  }
+  .accomplishment-row:hover {
+    border-color: rgba(0, 212, 170, 0.12);
+    transform: translateX(6px);
+  }
+}
